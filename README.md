@@ -1,1 +1,1 @@
-Look at this website https://selfservice.nhif.or.tz/home I want to rebuild it exactly as it is no less of it, I want the same animation, assets, nabber, pages, footers all of it all of the design exactly as they are. Use html and tailwind for css.
+Look at this website https://selfservice.nhif.or.tz/home I want to rebuild it exactly as it is no less of it, I want the same animation, assets, navigation, pages, footers all of it all of the design exactly as they are. Use html and tailwind for css.
