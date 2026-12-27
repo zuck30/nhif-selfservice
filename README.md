@@ -63,9 +63,8 @@ into `dist/` (10 pages, `assets/`, `manifest.webmanifest`, `sw.js`, about 7.4 mb
   rewritten to the matching static pages.
 - html and `sw.js` are sent with `must-revalidate`; fonts are cached for a year;
   other assets get short cache lifetimes; security headers are set for every path.
-- the apk button on `mobile-app.html` points at the github release. that link only
-  works for visitors while the repo is public, so make the repo public or host the
-  apk somewhere public before sharing the netlify url.
+- the apk button on `mobile-app.html` points at the github release on this public
+  repo, so visitors can download the apk straight from the netlify deploy.
 
 ## styling
 
