@@ -1,10 +1,10 @@
-# nhif self service — static rebuild
+# nhif self service static rebuild
 
-a faithful html + tailwind rebuild of the public pages of
+an html + tailwind rebuild of the public pages of
 [`selfservice.nhif.or.tz`](https://selfservice.nhif.or.tz/home). every page is a
-self-contained `.html` file styled with compiled tailwind css, using the site's
-real assets, copy, navigation, footer and animations — no framework and no build
-step required to view it.
+self-contained `.html` file styled with compiled tailwind css. it uses the assets,
+copy, navigation, footer, and animations from the live site. nothing needs to be
+built or installed to view it.
 
 ## pages
 
@@ -35,17 +35,17 @@ the social links in the footer point to `#`, and the header logo points back to
 ## styling
 
 all styles come from tailwind. the compiled sheet is committed, so nothing needs
-to be installed just to open the pages.
+to be installed to open the pages.
 
-- `src/input.css` — tailwind source: base layer, custom components such as
-  `.background-pattern`, `.pulse-ring`, `.membership-badge`, `.nhif-card`,
-  `.nhif-table`, `.nhif-btn`, `.mobile-dropdown-menu`, keyframes.
-- `tailwind.config.js` — theme extensions (`xs` breakpoint, `exo2` font family,
+- `src/input.css`: tailwind source, with the base layer and custom components
+  such as `.background-pattern`, `.pulse-ring`, `.membership-badge`, `.nhif-card`,
+  `.nhif-table`, `.nhif-btn`, `.mobile-dropdown-menu`, and keyframes.
+- `tailwind.config.js`: theme extensions (`xs` breakpoint, `exo2` font family,
   shadows, route animation).
-- `assets/css/styles.css` — compiled output for every page (generated).
-- `assets/css/products-ant.css` — ng-zorro tabs / calculator styles extracted
+- `assets/css/styles.css`: compiled output for every page (generated).
+- `assets/css/products-ant.css`: ng-zorro tabs and calculator styles extracted
   from the live site for `products.html`.
-- `assets/loginasset/` — css, jquery and images for the identity login page.
+- `assets/loginasset/`: css, jquery and images for the identity login page.
 
 rebuild the css after editing html or `src/input.css`:
 
@@ -78,11 +78,11 @@ npm run watch     # rebuild on change
 | `assets/css/` | compiled tailwind css plus products page styles |
 | `assets/loginasset/` | login page assets (css, js, images) |
 | `src/input.css` | tailwind source |
-| `reference/` | captured live html/text used to verify pixel parity |
+| `reference/` | captured live html/text used to compare against the live site |
 
 ## static rebuild limits
 
-the original site is an angular app backed by apis. forms that require a server —
-login, password reset, otp, user manual download, membership number lookup — are
+the original site is an angular app backed by apis. forms that require a server
+(login, password reset, otp, user manual download, membership number lookup) are
 visual replicas: login shows its loading animation, and the manual / membership
 buttons explain that the data comes from the nhif api.
