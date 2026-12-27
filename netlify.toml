@@ -1,0 +1,124 @@
+# netlify configuration for the nhif self service static rebuild.
+# the build compiles tailwind, then scripts/bundle-netlify.mjs copies only the
+# runtime files (html, assets, manifest, service worker) into dist/.
+
+[build]
+  command = "npm run build:netlify"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# live-site routes, mapped onto the static pages so links and bookmarks that
+# use the original paths keep working on the netlify host.
+[[redirects]]
+  from = "/home"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/home/facilities"
+  to = "/facilities.html"
+  status = 200
+
+[[redirects]]
+  from = "/home/products"
+  to = "/products.html"
+  status = 200
+
+[[redirects]]
+  from = "/home/services"
+  to = "/services.html"
+  status = 200
+
+[[redirects]]
+  from = "/home/feedback"
+  to = "/feedback.html"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/register.html"
+  status = 200
+
+[[redirects]]
+  from = "/loader"
+  to = "/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms-and-conditions"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/informations"
+  to = "/informations.html"
+  status = 200
+
+[[redirects]]
+  from = "/mobile-app-download"
+  to = "/mobile-app.html"
+  status = 200
+
+# security headers on every response
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# service worker must always be revalidated so updates roll out
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# pages revalidate on every load (the service worker handles offline)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/loginasset/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/templates/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

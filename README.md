@@ -47,6 +47,26 @@ offline.
   network, including the products tabs and the login screen.
 - bump `VERSION` in `sw.js` when assets change so browsers replace the old cache.
 
+## deploy to netlify
+
+`netlify.toml` and `scripts/bundle-netlify.mjs` handle the deploy. netlify runs
+`npm run build:netlify`, which compiles tailwind and copies only the runtime files
+into `dist/` (10 pages, `assets/`, `manifest.webmanifest`, `sw.js`, about 7.4 mb).
+`dist/` is generated and ignored by git.
+
+- git deploy: in netlify pick add new site, import an existing project, and choose
+  this repo. the build command, publish directory, and node version come from
+  `netlify.toml`.
+- cli deploy: run `npx netlify-cli deploy --prod` from the repo root after logging
+  in, or `npx netlify-cli deploy` for a preview url.
+- original routes such as `/home`, `/home/products`, `/register`, and `/loader` are
+  rewritten to the matching static pages.
+- html and `sw.js` are sent with `must-revalidate`; fonts are cached for a year;
+  other assets get short cache lifetimes; security headers are set for every path.
+- the apk button on `mobile-app.html` points at the github release. that link only
+  works for visitors while the repo is public, so make the repo public or host the
+  apk somewhere public before sharing the netlify url.
+
 ## styling
 
 all styles come from tailwind. the compiled sheet is committed, so nothing needs
@@ -96,6 +116,8 @@ npm run watch     # rebuild on change
 | `assets/loginasset/` | login page assets (css, js, images) |
 | `src/input.css` | tailwind source |
 | `manifest.webmanifest`, `sw.js` | pwa manifest and offline cache worker |
+| `netlify.toml` | netlify build, route rewrites, cache and security headers |
+| `scripts/bundle-netlify.mjs` | copies the runtime files into `dist/` for netlify |
 | `reference/` | captured live html/text used to compare against the live site |
 
 the official `NHIF-Tanzania.apk` (40 mb) is attached to github release `v4.0.0`

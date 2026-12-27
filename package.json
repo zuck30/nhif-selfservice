@@ -5,6 +5,7 @@
   "description": "Static HTML + Tailwind rebuild of the NHIF Self Service public website",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "build:netlify": "npm run build && node scripts/bundle-netlify.mjs",
     "watch": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
   },
   "devDependencies": {
