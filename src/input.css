@@ -355,6 +355,9 @@
   .nhif-card-body {
     padding: 16px;
   }
+  app-nhif-information {
+    display: block;
+  }
   /* ng-zorro icon base */
   .anticon {
     display: inline-block;
