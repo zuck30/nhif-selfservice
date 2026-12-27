@@ -4,7 +4,7 @@ an html + tailwind rebuild of the public pages of
 [`selfservice.nhif.or.tz`](https://selfservice.nhif.or.tz/home). every page is a
 self-contained `.html` file styled with compiled tailwind css. it uses the assets,
 copy, navigation, footer, and animations from the live site. nothing needs to be
-built or installed to view it.
+built or installed to view it. it also installs as an offline web app (pwa).
 
 ## pages
 
@@ -32,6 +32,21 @@ npx serve .
 the social links in the footer point to `#`, and the header logo points back to
 `index.html`.
 
+## install as an app
+
+the site ships a web app manifest (`manifest.webmanifest`) and a service worker
+(`sw.js`), so it can be installed to a phone or desktop home screen and used
+offline.
+
+- serve the folder over `http://localhost` or `https://`. service workers do not
+  run on `file://`, so use `npx serve .` or any static host.
+- on android chrome open the site, then use the menu and pick add to home screen
+  or install app. on ios safari use share, then add to home screen.
+- the first visit caches all 51 files: every page, stylesheet, script, icon,
+  image, font, and the faraja brochure. after that, every page opens with no
+  network, including the products tabs and the login screen.
+- bump `VERSION` in `sw.js` when assets change so browsers replace the old cache.
+
 ## styling
 
 all styles come from tailwind. the compiled sheet is committed, so nothing needs
@@ -57,7 +72,7 @@ npm run watch     # rebuild on change
 
 ## details reproduced
 
-- exo 2 font (google fonts) and the 14px base size used by the live site
+- exo 2 and plus jakarta sans fonts, self-hosted in `assets/fonts/` (plus the 14px base size used by the live site)
 - svg grid `.background-pattern`, thin scrollbar, route fade-in
 - hero particle canvas: 38 linked nodes on `<canvas>`, same motion maths
 - "find your membership no." button with two pulsing rings and the bouncing
@@ -74,9 +89,13 @@ npm run watch     # rebuild on change
 | path | purpose |
 | --- | --- |
 | `assets/images/` | site imagery, icons, logo, favicon |
-| `assets/css/` | compiled tailwind css plus products page styles |
+| `assets/css/` | compiled tailwind css, products page styles, and `fonts.css` |
+| `assets/fonts/` | self-hosted woff2 files for exo 2 and plus jakarta sans |
+| `assets/icons/` | pwa app icons (192, 512, maskable, apple touch) |
+| `assets/js/pwa.js` | registers the service worker on secure contexts |
 | `assets/loginasset/` | login page assets (css, js, images) |
 | `src/input.css` | tailwind source |
+| `manifest.webmanifest`, `sw.js` | pwa manifest and offline cache worker |
 | `reference/` | captured live html/text used to compare against the live site |
 
 the official `NHIF-Tanzania.apk` (40 mb) is attached to github release `v4.0.0`
