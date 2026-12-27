@@ -34,8 +34,10 @@ app-nhif-app-download{display:block;font-family:'Plus Jakarta Sans',sans-serif}
     (function () {
       function downloadApk() {
         var a = document.createElement('a');
-        a.href = 'assets/apk/NHIF Tanzania.apk';
+        a.href = 'https://github.com/zuck30/nhif-selfservice/releases/download/v4.0.0/NHIF-Tanzania.apk';
         a.download = 'NHIF-Tanzania.apk';
+        a.target = '_blank';
+        a.rel = 'noopener';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
       }
       document.querySelectorAll('app-nhif-app-download button').forEach(function (btn) {

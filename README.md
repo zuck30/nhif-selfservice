@@ -19,7 +19,7 @@ built or installed to view it.
 | `login.html` | `/loader` | identity login page (redirected from `/loader` on the live site) |
 | `terms.html` | `/terms-and-conditions` | full terms document |
 | `informations.html` | `/informations` | service directory cards, clickable |
-| `mobile-app.html` | `/mobile-app-download` | android app landing page, apk downloads locally |
+| `mobile-app.html` | `/mobile-app-download` | android app landing page, apk served from the github release |
 
 ## viewing
 
@@ -74,11 +74,14 @@ npm run watch     # rebuild on change
 | path | purpose |
 | --- | --- |
 | `assets/images/` | site imagery, icons, logo, favicon |
-| `assets/apk/` | official `NHIF Tanzania.apk` (40 mb) served by the download buttons |
 | `assets/css/` | compiled tailwind css plus products page styles |
 | `assets/loginasset/` | login page assets (css, js, images) |
 | `src/input.css` | tailwind source |
 | `reference/` | captured live html/text used to compare against the live site |
+
+the official `NHIF-Tanzania.apk` (40 mb) is attached to github release `v4.0.0`
+instead of being committed to the repo; `mobile-app.html` downloads it from
+there.
 
 ## static rebuild limits
 
