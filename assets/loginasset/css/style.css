@@ -1,0 +1,70 @@
+.bg-image {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+}
+
+/* Loader CSS */
+.loader {
+    border-top-color: #3498db;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+/* Slider base styles */
+.slider-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.slider-item {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slider-item img,
+.slider-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Fade in and out animation */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .slider-wrapper {
+        padding: 4rem 1rem;
+    }
+}
+
+@media (min-width: 769px) {
+    .slider-wrapper {
+        padding: 7rem 3rem;
+    }
+}

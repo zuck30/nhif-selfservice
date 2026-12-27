@@ -1,0 +1,35 @@
+NATIONAL HEALTH
+INSURANCE FUND
+EN | SW
+Home
+Facility
+Products
+Services
+ User Manual
+Feedback
+Reload
+Services
+SN:	Item Code	Item Name	Type Name	Strength
+				
+1	564514	Apheretic platelets	Diagnostic Examinations	
+2	664076	Arthroscopic Labral Repair	Procedural Charges	
+3	1564377	Austin Moor Implants	Medical Appliance	
+4	364153	Auziflora	Medicine and Consumables	Solid form:50mg
+5	464065	Balloon Atrial Septostomy (Rashkind procidure)	Surgical Charges	
+6	356050	BENYLIN PAEDIATRIC 100ML	Medicine and Consumables	100ml
+7	356051	CENTRAL VENOUS CATHETER TRIPLE	Medicine and Consumables	
+8	356052	CHEST BINDER XL	Medicine and Consumables	NA
+9	1164718	DETAILED ECHO (SPECKLE TRACKING, TISSUE DOPPLER	Cardiac Services	
+10	364190	Dynapar AQ	Medicine and Consumables	75mg/ml
+1
+2
+3
+4
+5
+•••
+577
+10 / page
+Contact Us
+Call Center : 0800 78 78 00 Toll Free.
+
+2024 National Health Insurance Fund (NHIF). All Rights Reserved.

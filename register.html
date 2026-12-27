@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NHIF Self Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body class="m-0 p-0 h-screen bg-gray-50 flex flex-col overflow-auto scrollbar-thin overflow-x-hidden w-full">
+
+  <!-- Pre-loader -->
+  <div id="preloader" class="fixed inset-0 bg-sky-600 bg-opacity-90 flex justify-center items-center z-50">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="background-pattern route-animated">
+
+    <main class="m-0 p-0 h-screen flex flex-col w-full">
+
+      <!-- ================= HEADER ================= -->
+      <website-header class="fixed top-0 z-50 left-0 w-full block">
+        <header class="xl:h-[95px]">
+          <div class="w-full h-[20px] relative bg-sky-500 shadow-inset xl:h-[10px] max-xl:h-[20px] origin-top"></div>
+
+          <nav class="px-4 lg:px-6 py-2.5 bg-white border-t-0">
+            <div class="flex flex-wrap justify-between mx-auto max-w-screen-xl relative xl:scale-75 max-xl:scale-100 origin-top">
+
+              <!-- logo + mobile controls -->
+              <div class="flex justify-between items-center w-full md:w-auto">
+                <a href="index.html" target="_black" class="flex items-center space-x-2">
+                  <img src="./assets/images/bg_nhif_logo_black.png" alt="NHIF LOGO" class="h-[50px] w-[60px] md:h-[90px] md:w-[100px]" />
+                  <span class="hidden md:flex flex-col justify-end">
+                    <h1 class="text-4xl uppercase whitespace-nowrap text-gray-700 text-exo2" style="font-weight: bold;">National Health</h1>
+                    <h1 class="text-4xl uppercase whitespace-nowrap text-gray-700 text-exo2" style="font-weight: bold;">Insurance Fund</h1>
+                  </span>
+                </a>
+
+                <!-- mobile utilities -->
+                <div class="md:hidden flex items-center space-x-4">
+                  <ul class="flex space-x-4">
+                    <li>
+                      <div class="lang-switch">
+                        <button class="hover:text-blue-700 text-gray-700 font-bold" data-lang="en"> EN </button>
+                        <span class="space-x-2"> | </span>
+                        <button class="hover:text-blue-700 text-gray-700" data-lang="sw"> SW </button>
+                      </div>
+                    </li>
+                    <li>
+                      <a href="feedback.html" class="text-white shadow-xl bg-sky-500 hover:bg-sky-600 focus:ring-4 focus:ring-sky-300 font-medium rounded-2xl text-sm px-3 py-1 mr-2 focus:outline-none">Feedback</a>
+                    </li>
+                  </ul>
+                  <button id="mobileMenuBtn" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
+                    <span class="sr-only">Open main menu</span>
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14" class="w-5 h-5">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- desktop nav -->
+              <div class="hidden justify-between w-full lg:flex lg:w-auto relative" id="desktopNav">
+                <div class="flex flex-col justify-around space-x-2">
+                  <div class="text-sm flex justify-end space-x-4 mx-6">
+                    <div class="lang-switch">
+                      <button class="hover:text-blue-700 text-gray-700 font-bold" data-lang="en"> EN </button>
+                      <span class="space-x-2"> | </span>
+                      <button class="hover:text-blue-700 text-gray-700" data-lang="sw"> SW </button>
+                    </div>
+                  </div>
+
+                  <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+                    <li>
+                      <a href="index.html" class="nav-link block py-2 pr-4 pl-3 text-gray-700 hover:text-blue-700 transform hover:scale-125 transition-transform duration-300">Home</a>
+                    </li>
+                    <li>
+                      <a href="facilities.html" class="nav-link block py-2 pr-4 pl-3 text-gray-700 hover:text-blue-700 transform hover:scale-125 transition-transform duration-300 lg:p-0"> Facility</a>
+                    </li>
+                    <li>
+                      <a href="products.html" class="nav-link block py-2 pr-4 pl-3 text-gray-700 hover:text-blue-700 transform hover:scale-125 transition-transform duration-300 lg:p-0">Products</a>
+                    </li>
+                    <li>
+                      <a href="services.html" class="nav-link block py-2 pr-4 pl-3 text-gray-700 hover:text-blue-700 transform hover:scale-125 transition-transform duration-300 lg:p-0">Services</a>
+                    </li>
+                    <li>
+                      <a href="#" id="userManualLink" class="nav-link py-2 pr-4 pl-3 text-gray-700 hover:text-blue-700 transform transition-transform duration-300 lg:p-0 flex items-center">
+                        <span class="anticon anticon-file-pdf">
+                          <svg viewBox="64 64 896 896" focusable="false" fill="currentColor" width="1em" height="1em" data-icon="file-pdf" aria-hidden="true"><path d="M531.3 574.4l.3-1.4c5.8-23.9 13.1-53.7 7.4-80.7-3.8-21.3-19.5-29.6-32.9-30.2-15.8-.7-29.9 8.3-33.4 21.4-6.6 24-.7 56.8 10.1 98.6-13.6 32.4-35.3 79.5-51.2 107.5-29.6 15.3-69.3 38.9-75.2 68.7-1.2 5.5.2 12.5 3.5 18.8 3.7 7 9.6 12.4 16.5 15 3 1.1 6.6 2 10.8 2 17.6 0 46.1-14.2 84.1-79.4 5.8-1.9 11.8-3.9 17.6-5.9 27.2-9.2 55.4-18.8 80.9-23.1 28.2 15.1 60.3 24.8 82.1 24.8 21.6 0 30.1-12.8 33.3-20.5 5.6-13.5 2.9-30.5-6.2-39.6-13.2-13-45.3-16.4-95.3-10.2-24.6-15-40.7-35.4-52.4-65.8zM421.6 726.3c-13.9 20.2-24.4 30.3-30.1 34.7 6.7-12.3 19.8-25.3 30.1-34.7zm87.6-235.5c5.2 8.9 4.5 35.8.5 49.4-4.9-19.9-5.6-48.1-2.7-51.4.8.1 1.5.7 2.2 2zm-1.6 120.5c10.7 18.5 24.2 34.4 39.1 46.2-21.6 4.9-41.3 13-58.9 20.2-4.2 1.7-8.3 3.4-12.3 5 13.3-24.1 24.4-51.4 32.1-71.4zm155.6 65.5c.1.2.2.5-.4.9h-.2l-.2.3c-.8.5-9 5.3-44.3-8.6 40.6-1.9 45 7.3 45.1 7.4zm191.4-388.2L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V311.3c0-8.5-3.4-16.7-9.4-22.7zM790.2 326H602V137.8L790.2 326zm1.8 562H232V136h302v216a42 42 0 0042 42h216v494z"></path></svg>
+                        </span>&nbsp;User Manual
+                      </a>
+                    </li>
+                    <li>
+                      <a href="feedback.html" class="nav-link text-white element-shadow-one bg-sky-500 hover:bg-sky-600 hover:text-white focus:ring-4 focus:ring-sky-300 font-medium rounded-2xl text-sm px-3 py-1 focus:outline-none">Feedback</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </nav>
+        </header>
+            <!-- mobile nav dropdown (ant-dropdown equivalent) -->
+      <div id="mobileMenu" class="mobile-dropdown-menu lg:hidden" hidden>
+        <ul class="ant-dropdown-menu">
+          <li><a class="menu-item" href="index.html">Home</a></li>
+          <li class="menu-divider" role="separator"></li>
+          <li><a class="menu-item" href="facilities.html">Facility</a></li>
+          <li class="menu-divider" role="separator"></li>
+          <li><a class="menu-item" href="products.html">Products</a></li>
+          <li class="menu-divider" role="separator"></li>
+          <li><a class="menu-item" href="services.html">Services</a></li>
+          <li class="menu-divider" role="separator"></li>
+          <li class="menu-item-plain"><span class="menu-title-content"><a href="#" class="mobile-user-manual text-white element-shadow-one bg-sky-500 hover:bg-sky-600 hover:text-white focus:ring-4 focus:ring-sky-300 font-medium rounded-2xl text-sm px-3 py-1 focus:outline-none"><span class="anticon"><svg viewBox="64 64 896 896" focusable="false" fill="currentColor" width="1em" height="1em" data-icon="file-pdf" aria-hidden="true"><path d="M531.3 574.4l.3-1.4c5.8-23.9 13.1-53.7 7.4-80.7-3.8-21.3-19.5-29.6-32.9-30.2-15.8-.7-29.9 8.3-33.4 21.4-6.6 24-.7 56.8 10.1 98.6-13.6 32.4-35.3 79.5-51.2 107.5-29.6 15.3-69.3 38.9-75.2 68.7-1.2 5.5.2 12.5 3.5 18.8 3.7 7 9.6 12.4 16.5 15 3 1.1 6.6 2 10.8 2 17.6 0 46.1-14.2 84.1-79.4 5.8-1.9 11.8-3.9 17.6-5.9 27.2-9.2 55.4-18.8 80.9-23.1 28.2 15.1 60.3 24.8 82.1 24.8 21.6 0 30.1-12.8 33.3-20.5 5.6-13.5 2.9-30.5-6.2-39.6-13.2-13-45.3-16.4-95.3-10.2-24.6-15-40.7-35.4-52.4-65.8zM421.6 726.3c-13.9 20.2-24.4 30.3-30.1 34.7 6.7-12.3 19.8-25.3 30.1-34.7zm87.6-235.5c5.2 8.9 4.5 35.8.5 49.4-4.9-19.9-5.6-48.1-2.7-51.4.8.1 1.5.7 2.2 2zm-1.6 120.5c10.7 18.5 24.2 34.4 39.1 46.2-21.6 4.9-41.3 13-58.9 20.2-4.2 1.7-8.3 3.4-12.3 5 13.3-24.1 24.4-51.4 32.1-71.4zm155.6 65.5c.1.2.2.5-.4.9h-.2l-.2.3c-.8.5-9 5.3-44.3-8.6 40.6-1.9 45 7.3 45.1 7.4zm191.4-388.2L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V311.3c0-8.5-3.4-16.7-9.4-22.7zM790.2 326H602V137.8L790.2 326zm1.8 562H232V136h302v216a42 42 0 0042 42h216v494z"></path></svg></span>&nbsp;User Manual</a></span></li>
+        </ul>
+      </div>
+    </website-header>
+
+      <!-- ================= CONTENT ================= -->
+      <div class="flex-grow scrollbar-thin w-full">
+
+        <!-- ---------- REGISTRATION PROGRESS ---------- -->
+        <section class="pt-32 sm:pt-36 md:pt-[130px] xl:pt-[100px] min-h-screen">
+          <div class="relative overflow-hidden pb-52 mt-[-40px] md:mt-[-10px] sm:pb-40 md:pb-52 lg:pb-96">
+            <div class="absolute inset-0">
+              <img src="assets/images/hero-bg-2.png" alt="NHIF BACKGROUND" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="relative sm:-mt-32 md:-mt-48 lg:-mt-80 px-4 sm:px-6 lg:px-8 -mt-40 xl:scale-75 max-xl:scale-100 origin-top">
+            <div class="mx-auto max-w-7xl">
+              <div class="bg-white rounded-lg sm:rounded-xl shadow-lg sm:shadow-xl lg:shadow-2xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+
+                  <!-- left: step list -->
+                  <div class="hidden lg:block bg-gradient-to-br from-blue-50 to-gray-50 p-6 xl:p-10">
+                    <div class="sticky top-8">
+                      <div class="mb-8">
+                        <h2 class="text-2xl xl:text-3xl font-bold text-gray-800 mb-2">Registration Progress</h2>
+                        <p class="text-gray-600">Follow the steps to complete your registration</p>
+                      </div>
+
+                      <div class="space-y-1">
+                        <!-- step 1 -->
+                        <div class="flex">
+                          <div class="flex flex-col items-center mr-4">
+                            <div>
+                              <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 bg-blue-100 border-blue-500">
+                                <span class="anticon text-blue-500 anticon-loading">
+                                  <svg viewBox="0 0 1024 1024" focusable="false" fill="currentColor" width="1em" height="1em" class="anticon-spin animate-spin" data-icon="loading" aria-hidden="true"><path d="M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z"></path></svg>
+                                </span>
+                              </div>
+                            </div>
+                            <div class="w-0.5 h-full bg-gray-300"></div>
+                          </div>
+                          <div class="pt-1 pb-8 flex-1">
+                            <p class="mb-1 text-base xl:text-lg font-bold text-blue-600"> Welcome </p>
+                            <p class="text-sm text-gray-600"> Welcome! This first step will guide you through setting up your account </p>
+                          </div>
+                        </div>
+
+                        <!-- step 2 -->
+                        <div class="flex">
+                          <div class="flex flex-col items-center mr-4">
+                            <div>
+                              <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 bg-white border-gray-300">
+                                <span class="text-gray-400 font-semibold">2</span>
+                              </div>
+                            </div>
+                            <div class="w-0.5 h-full bg-gray-300"></div>
+                          </div>
+                          <div class="pt-1 pb-8 flex-1">
+                            <p class="mb-1 text-base xl:text-lg font-bold text-gray-500"> Create Account </p>
+                            <p class="text-sm text-gray-600"> Set up your account details by providing essential information, such as your membership number, phone number, email, and password. This will help us create a secure and personalized account for you </p>
+                          </div>
+                        </div>
+
+                        <!-- step 3 -->
+                        <div class="flex">
+                          <div class="flex flex-col items-center mr-4">
+                            <div>
+                              <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 bg-white border-gray-300">
+                                <span class="text-gray-400 font-semibold">3</span>
+                              </div>
+                            </div>
+                            <div class="w-0.5 h-full bg-gray-300"></div>
+                          </div>
+                          <div class="pt-1 pb-8 flex-1">
+                            <p class="mb-1 text-base xl:text-lg font-bold text-gray-500"> OTP Verification </p>
+                            <p class="text-sm text-gray-600"> To secure your account, verify your identity by entering the OTP code sent to your email or phone. This ensures your account remains safe </p>
+                          </div>
+                        </div>
+
+                        <!-- step 4 -->
+                        <div class="flex">
+                          <div class="flex flex-col items-center mr-4">
+                            <div>
+                              <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 bg-white border-gray-300">
+                                <span class="text-gray-400 font-semibold">4</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="pt-1 pb-8 flex-1">
+                            <p class="mb-1 text-base xl:text-lg font-bold text-gray-500"> Finish </p>
+                            <p class="text-sm text-gray-600"> You're on the brink of completing your setup! Once it's done, your account will be ready to use. Welcome aboard! </p>
+                          </div>
+                        </div>
+
+                        <!-- success -->
+                        <div class="flex">
+                          <div class="flex flex-col items-center mr-4">
+                            <div>
+                              <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 bg-white border-gray-300">
+                                <svg stroke="currentColor" viewBox="0 0 24 24" class="w-6 text-gray-400" aria-hidden="true"><polyline fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="6,12 10,16 18,8"></polyline></svg>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="pt-1">
+                            <p class="mb-1 text-base xl:text-lg font-bold text-gray-500"> Success </p>
+                            <p class="text-sm text-gray-600">Registration complete!</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- mobile progress bar -->
+                  <div class="lg:hidden bg-gradient-to-r from-blue-50 to-blue-100 p-4 border-b-2 border-blue-200">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm font-semibold text-blue-600">Step 1 of 4</span>
+                      <span class="text-sm text-gray-600">25% Complete</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                      <div class="bg-blue-500 h-2 rounded-full transition-all duration-300" style="width: 25%;"></div>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-2">Welcome</p>
+                  </div>
+
+                  <!-- right: welcome panel -->
+                  <div class="relative text-exo2 p-4 sm:p-6 lg:p-8 xl:p-10">
+                    <div class="w-full max-w-2xl mx-auto">
+                      <form class="h-full flex flex-col" novalidate>
+                        <div class="py-4 sm:py-6">
+                          <div class="text-center sm:text-left">
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 text-exo2 bg-gradient-to-r from-blue-400 to-blue-700 bg-clip-text text-transparent"> Welcome </h1>
+                            <p class="text-base sm:text-lg text-blue-600 mb-4 sm:mb-6 text-exo2"> Your about start Registration, Let us help you with the process. </p>
+                            <button type="button" class="w-full sm:w-auto mt-3 h-9 px-4 text-blue-500 text-exo2 inline-flex items-center justify-center sm:justify-start rounded bg-white text-sm font-medium tracking-[0.75px] shadow-[0_3px_1px_-2px_rgba(0,0,0,0.2),0_2px_2px_0_rgba(0,0,0,0.14),0_1px_5px_0_rgba(0,0,0,0.12)] hover:shadow-[0_3px_5px_-1px_rgba(0,0,0,0.2),0_6px_10px_0_rgba(0,0,0,0.14),0_1px_18px_0_rgba(0,0,0,0.12)] hover:bg-gray-50 transition-all duration-200">
+                              <span class="ml-2 inline-flex w-6 h-6 items-center justify-center" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg>
+                              </span>
+                              <span class="mdc-button__label"> StartRegistration </span>
+                            </button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="h-16 sm:h-20 lg:h-24"></div>
+        </section>
+
+      </div>
+
+      
+
+    </main>
+  </div>
+
+  <script>
+    /* ---------- Preloader ---------- */
+    window.addEventListener('load', function () {
+      var pre = document.getElementById('preloader');
+      if (pre) { pre.style.display = 'none'; }
+    });
+
+    /* ---------- Language switch (visual state only) ---------- */
+    document.querySelectorAll('.lang-switch').forEach(function (group) {
+      group.querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          group.querySelectorAll('button').forEach(function (b) { b.classList.remove('font-bold'); });
+          btn.classList.add('font-bold');
+        });
+      });
+    });
+
+    /* ---------- User manual (no backend in static rebuild) ---------- */
+    var um = document.getElementById('userManualLink');
+    if (um) {
+      um.addEventListener('click', function (e) {
+        e.preventDefault();
+        alert('User Manual download is served by the NHIF API.');
+      });
+    }
+
+    /* ---------- Find membership number ---------- */
+    var fmb = document.getElementById('findMembershipBtn');
+    if (fmb) {
+      fmb.addEventListener('click', function (e) {
+        e.preventDefault();
+        alert('Membership number retrieval requires the NHIF API.');
+      });
+    }
+  </script>
+  <script>
+    /* ---------- Mobile dropdown menu ---------- */
+    (function () {
+      var btn = document.getElementById('mobileMenuBtn');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        menu.hidden = !menu.hidden;
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) menu.hidden = true;
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.hidden = true; });
+      var um = menu.querySelector('.mobile-user-manual');
+      if (um) um.addEventListener('click', function (e) { e.preventDefault(); alert('User Manual download is served by the NHIF API.'); });
+    })();
+  </script>
+</body>
+</html>

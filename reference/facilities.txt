@@ -1,0 +1,35 @@
+NATIONAL HEALTH
+INSURANCE FUND
+EN | SW
+Home
+Facility
+Products
+Services
+ User Manual
+Feedback
+Reload
+Accredited Facilities
+SN:	Facility Name	Facility Level	Region	District	Ward	Status
+						
+1	Lutheran Same Dispensary	Dispensary	Kilimanjaro	Same	Same	Active
+2	BUNDA PRISON	Dispensary	Mara	Bunda	BUNDA	Active
+3	BUNG'WANGOKO DISPENSARY	Dispensary	Geita	Geita District	Geita	ACTIVE
+4	ELCT BUGANGO DISPENSARY	Dispensary	Kagera	Misenye	KAKUNYU	ACTIVE
+5	Holy Cross Dispensary	Dispensary	Morogoro	Kilosa	Malolo	Active
+6	Idete dispensary	Dispensary	Iringa	Kilolo	Ilula	Active
+7	Image Lutheran dispensary	Dispensary	Iringa	Kilolo	Ilula	Active
+8	KABUGA DISPENSARY	Dispensary	Katavi	Nsimbo	Litapunga	Active
+9	kinyamvuo	Dispensary	Kilimanjaro	Moshi Rural	Mwika North	Active
+10	Kishapu health Centre	Health Centre	Shinyanga	Kishapu	Kishapu	Active
+1
+2
+3
+4
+5
+•••
+1108
+10 / page
+Contact Us
+Call Center : 0800 78 78 00 Toll Free.
+
+2024 National Health Insurance Fund (NHIF). All Rights Reserved.
