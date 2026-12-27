@@ -1,5 +1,7 @@
 # nhif self service static rebuild
 
+live demo: <https://nhifselfservice.netlify.app>
+
 an html + tailwind rebuild of the public pages of
 [`selfservice.nhif.or.tz`](https://selfservice.nhif.or.tz/home). every page is a
 self-contained `.html` file styled with compiled tailwind css. it uses the assets,
